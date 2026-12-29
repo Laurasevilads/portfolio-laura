@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 const projects = [
   {
     title: "NÓMADA",
@@ -10,7 +12,7 @@ const projects = [
       "Aplicación colaborativa para facilitar la integración y orientación de personas en movilidad temporal.",
     links: [
       ["Ver proyecto", "https://nomada-app.lovable.app/", true],
-      ["Leer memoria", "/Nomada-4.0.pdf", true],
+      ["Leer memoria", `${baseUrl}Nomada-4.0.pdf`, true],
     ],
   },
   {
@@ -29,7 +31,7 @@ const projects = [
     color: "blue",
     description:
       "Plan estratégico de transformación digital: madurez digital, experiencia de cliente, CRM, ERP y hoja de ruta.",
-    links: [["Leer propuesta", "/PTD-Factory-Gym.pdf", true]],
+    links: [["Leer propuesta", `${baseUrl}PTD-Factory-Gym.pdf`, true]],
   },
 ];
 
@@ -158,11 +160,18 @@ function App() {
         <a className="brand" href="#inicio" aria-label="Ir al inicio">
           <span>LSM</span>
         </a>
-        <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
+        <button
+          className={menuOpen ? "menu-button open" : "menu-button"}
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+        >
           <span />
           <span />
         </button>
-        <nav className={menuOpen ? "nav open" : "nav"} aria-label="Navegación principal">
+        <nav id="main-navigation" className={menuOpen ? "nav open" : "nav"} aria-label="Navegación principal">
           {[
             ["Proyectos", "proyectos"],
             ["Experiencia", "experiencia"],
@@ -195,18 +204,19 @@ function App() {
           <p className="hero-intro">
             Diseño experiencias digitales claras y convierto información compleja en productos útiles.
           </p>
+          <p className="hero-status"><span /> Disponible para nuevos proyectos</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#proyectos">Ver proyectos <IconArrow /></a>
             <a className="button button-ghost" href="mailto:Laurasevillamarin@gmail.com">Escribirme</a>
           </div>
-          <img className="hero-avatar" src="/avatar.jpg" alt="Laura Sevilla Marín" />
+          <img className="hero-avatar" src={`${baseUrl}avatar.jpg`} alt="Laura Sevilla Marín" />
           <div className="hero-stamp">UX/UI · WEB · DATOS</div>
         </section>
 
         <section className="marquee" aria-label="Especialidades">
           <div>
-            <span>Diseño UX/UI</span><i>✦</i><span>Gestión documental</span><i>✦</i><span>Desarrollo web</span><i>✦</i><span>Data</span><i>✦</i>
-            <span>Diseño UX/UI</span><i>✦</i><span>Gestión documental</span><i>✦</i><span>Desarrollo web</span><i>✦</i><span>Data</span><i>✦</i>
+            <span>Diseño UX/UI</span><i>✦</i><span>Gestión documental</span><i>✦</i><span>Desarrollo web</span><i>✦</i><span>Data</span><i>✦</i><span>IA</span><i>✦</i>
+            <span>Diseño UX/UI</span><i>✦</i><span>Gestión documental</span><i>✦</i><span>Desarrollo web</span><i>✦</i><span>Data</span><i>✦</i><span>IA</span><i>✦</i>
           </div>
         </section>
 
@@ -225,11 +235,45 @@ function App() {
               >
                 <div className="project-number">0{index + 1}</div>
                 <div className="project-art" aria-hidden="true">
-                  <div className="project-window">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
+                  {index === 0 && (
+                    <div className="nomada-preview">
+                      <div className="phone-preview">
+                        <div className="phone-notch" />
+                        <p>NÓMADA</p>
+                        <div className="nomada-map">
+                          <span className="map-dot dot-one" />
+                          <span className="map-dot dot-two" />
+                          <span className="map-dot dot-three" />
+                        </div>
+                        <div className="nomada-actions"><span /><span /></div>
+                      </div>
+                    </div>
+                  )}
+                  {index === 1 && (
+                    <div className="lsd-preview">
+                      <div className="browser-bar"><span /><span /><span /></div>
+                      <div className="lsd-layout">
+                        <aside><b>LSD</b><span /><span /><span /></aside>
+                        <main>
+                          <p>Panel principal</p>
+                          <div className="lsd-stats"><span /><span /><span /></div>
+                          <div className="lsd-calendar"><i /><i /><i /><i /><i /><i /></div>
+                        </main>
+                      </div>
+                    </div>
+                  )}
+                  {index === 2 && (
+                    <div className="gym-preview">
+                      <div className="gym-header"><span>FACTORY GYM</span><b>2025</b></div>
+                      <div className="gym-content">
+                        <div className="gym-score"><b>78</b><span>Madurez digital</span></div>
+                        <div className="gym-chart">
+                          <i /><i /><i /><i /><i />
+                        </div>
+                      </div>
+                      <div className="gym-roadmap"><span /><span /><span /></div>
+                    </div>
+                  )}
                 </div>
                 <div className="project-info">
                   <div className="project-meta"><span>{project.kind}</span><span>{project.year}</span></div>
