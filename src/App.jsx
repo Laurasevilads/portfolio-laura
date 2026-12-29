@@ -107,6 +107,21 @@ function App() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
 
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const moveHero = (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 18;
+      const y = (event.clientY / window.innerHeight - 0.5) * 18;
+      document.documentElement.style.setProperty("--pointer-x", `${x}px`);
+      document.documentElement.style.setProperty("--pointer-y", `${y}px`);
+    };
+
+    window.addEventListener("pointermove", moveHero, { passive: true });
+    return () => window.removeEventListener("pointermove", moveHero);
+  }, []);
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText("Laurasevillamarin@gmail.com");
@@ -119,6 +134,21 @@ function App() {
   };
 
   const closeMenu = () => setMenuOpen(false);
+
+  const moveProject = (event) => {
+    if (!window.matchMedia("(pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty("--project-x", `${x * 10}px`);
+    event.currentTarget.style.setProperty("--project-y", `${y * 10}px`);
+  };
+
+  const resetProject = (event) => {
+    event.currentTarget.style.setProperty("--project-x", "0px");
+    event.currentTarget.style.setProperty("--project-y", "0px");
+  };
 
   return (
     <>
@@ -187,7 +217,12 @@ function App() {
           </div>
           <div className="project-list">
             {projects.map((project, index) => (
-              <article className={`project-card ${project.color} reveal`} key={project.title}>
+              <article
+                className={`project-card ${project.color} reveal`}
+                key={project.title}
+                onPointerMove={moveProject}
+                onPointerLeave={resetProject}
+              >
                 <div className="project-number">0{index + 1}</div>
                 <div className="project-art" aria-hidden="true">
                   <div className="project-window">
